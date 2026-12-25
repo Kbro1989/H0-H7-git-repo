@@ -1,0 +1,10 @@
+{
+  "test": "missing_evidence",
+  "input_condition": "Delete evidence-h6c/H6C-cross-runtime-summary.json",
+  "expected_exit_code": 1,
+  "actual_exit_code": 1,
+  "expected_output_condition": "MISSING/Missing for H6C-cross-runtime-summary.json and OVERALL: FAIL",
+  "actual_output_condition": "MISSING/Missing present; OVERALL: FAIL present",
+  "passed": true,
+  "reason": ""
+}

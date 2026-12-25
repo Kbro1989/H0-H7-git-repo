@@ -1,0 +1,10 @@
+{
+  "test": "modified_script",
+  "input_condition": "Append '# tampered for test' to h6c_repeat_probe.py",
+  "expected_exit_code": 1,
+  "actual_exit_code": 1,
+  "expected_output_condition": "MISMATCH for h6c_repeat_probe.py and OVERALL: FAIL",
+  "actual_output_condition": "MISMATCH present; OVERALL: FAIL present",
+  "passed": true,
+  "reason": ""
+}

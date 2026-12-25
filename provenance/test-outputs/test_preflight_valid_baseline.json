@@ -1,0 +1,10 @@
+{
+  "test": "valid_baseline",
+  "input_condition": "Repo unmodified; all 9 scripts + 38 evidence match published hashes",
+  "expected_exit_code": 0,
+  "actual_exit_code": 0,
+  "expected_output_condition": "OVERALL: PASS and exit 0",
+  "actual_output_condition": "OVERALL: PASS",
+  "passed": true,
+  "reason": ""
+}

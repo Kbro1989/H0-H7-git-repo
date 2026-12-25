@@ -1,0 +1,138 @@
+{
+  "reporting_schema": "h0h7-provenance-report/1.0",
+  "criteria": {
+    "C1": {
+      "name": "script_integrity",
+      "definition": "SHA-256(actual_script) == SHA-256(expected_script)",
+      "expected_source": "provenance/SHA256SUMS"
+    },
+    "C2": {
+      "name": "evidence_integrity",
+      "definition": "SHA-256(actual_evidence) == SHA-256(manifest_entry)",
+      "expected_source": "MANIFEST.sha256"
+    },
+    "C3": {
+      "name": "completeness_no_missing",
+      "definition": "No expected evidence file is missing"
+    },
+    "C4": {
+      "name": "completeness_no_unexpected",
+      "definition": "No unexpected evidence files are present"
+    }
+  },
+  "scope_limitation": "PASS establishes integrity relative to the published hashes (provenance/SHA256SUMS and MANIFEST.sha256). It does NOT independently establish that the original H0-H7 experiment was scientifically valid.",
+  "implementation": {
+    "verifier_sha256": "461750809da882acb038b3b4464354baee3fdcb117a80a6b41817acee0b8ce57"
+  },
+  "repo_root": "/mnt/c/Users/krist/Desktop/H0-H7-git-repo",
+  "results": {
+    "scripts": {
+      "passed": 9,
+      "failed": 0,
+      "total": 9
+    },
+    "evidence": {
+      "passed": 38,
+      "failed": 0,
+      "total": 38,
+      "missing": 0,
+      "unexpected": 0,
+      "mismatch": 0
+    }
+  },
+  "passed": true,
+  "detail": {
+    "scripts": {
+      "h6c_repeat_probe.py": {
+        "status": "ok",
+        "expected": "a589540c5363fe94237fd593ade5cc9141cd58bf16115d0df27edd901080239e",
+        "observed": "a589540c5363fe94237fd593ade5cc9141cd58bf16115d0df27edd901080239e"
+      },
+      "h7_preflight.py": {
+        "status": "ok",
+        "expected": "c427f5d442cb1c6e4d73b021b9c44ca7d7ab5f3657b92b557c5832aa1b98672c",
+        "observed": "c427f5d442cb1c6e4d73b021b9c44ca7d7ab5f3657b92b557c5832aa1b98672c"
+      },
+      "h7_reproduce_probe.py": {
+        "status": "ok",
+        "expected": "bbee5e9ce26d4e6e41e690d3278a9ff163eec009bf3656c95abff8377c299e8d",
+        "observed": "bbee5e9ce26d4e6e41e690d3278a9ff163eec009bf3656c95abff8377c299e8d"
+      },
+      "h7_verify.py": {
+        "status": "ok",
+        "expected": "02a8acea4103817761e318e810c14bc205d036407736f19a1ade3d522d20094f",
+        "observed": "02a8acea4103817761e318e810c14bc205d036407736f19a1ade3d522d20094f"
+      },
+      "probe_cupy_pool.py": {
+        "status": "ok",
+        "expected": "edd2fa9baaa48472bab815f3f296c0053a8c65a08eae4922f3133ff644bbbf9a",
+        "observed": "edd2fa9baaa48472bab815f3f296c0053a8c65a08eae4922f3133ff644bbbf9a"
+      },
+      "run_h6c.sh": {
+        "status": "ok",
+        "expected": "afbc817a1e45a7738c85682a2adc3bbaeb4299769d60cbbd65dd3e93f9d1a491",
+        "observed": "afbc817a1e45a7738c85682a2adc3bbaeb4299769d60cbbd65dd3e93f9d1a491"
+      },
+      "run_h7.sh": {
+        "status": "ok",
+        "expected": "3befde7c994117d8391409765683a33c2150100b7dbf2ad77dcecfc0dd9f2641",
+        "observed": "3befde7c994117d8391409765683a33c2150100b7dbf2ad77dcecfc0dd9f2641"
+      },
+      "summarize_h6b.py": {
+        "status": "ok",
+        "expected": "33604bd5c5b468678c63d65546259d21e3abefd2d7b5c44f0c4c0466e0f494f5",
+        "observed": "33604bd5c5b468678c63d65546259d21e3abefd2d7b5c44f0c4c0466e0f494f5"
+      },
+      "verify_h6b_sources.py": {
+        "status": "ok",
+        "expected": "cb5a8fb327d96c542e7b5b69ce934b27b7646b3bc8b817d48b169b7b4cc7485e",
+        "observed": "cb5a8fb327d96c542e7b5b69ce934b27b7646b3bc8b817d48b169b7b4cc7485e"
+      }
+    },
+    "evidence": {
+      "ok": [
+        "evidence-h6c/H6C-cross-runtime-summary.json",
+        "evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-01.json",
+        "evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-02.json",
+        "evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-03.json",
+        "evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-04.json",
+        "evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-05.json",
+        "evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-06.json",
+        "evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-07.json",
+        "evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-08.json",
+        "evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-09.json",
+        "evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-10.json",
+        "evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-startup.json",
+        "evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-summary.json",
+        "evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-01.json",
+        "evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-02.json",
+        "evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-03.json",
+        "evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-04.json",
+        "evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-05.json",
+        "evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-06.json",
+        "evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-07.json",
+        "evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-08.json",
+        "evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-09.json",
+        "evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-10.json",
+        "evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-startup.json",
+        "evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-summary.json",
+        "evidence-h6c/windows_telemetry.csv",
+        "evidence-h7/H7-cross-runtime-summary.json",
+        "evidence-h7/H7-pre-h0h6-before.json",
+        "evidence-h7/H7-stage1-py311-20261223-203356-385ba81d-rep-01.json",
+        "evidence-h7/H7-stage1-py311-20261223-203356-385ba81d-rep-02.json",
+        "evidence-h7/H7-stage1-py311-20261223-203356-385ba81d-rep-03.json",
+        "evidence-h7/H7-stage1-py311-20261223-203356-385ba81d-startup.json",
+        "evidence-h7/H7-stage1-py311-20261223-203356-385ba81d-summary.json",
+        "evidence-h7/H7-stage2-py314-20261223-203413-fff62ab0-rep-01.json",
+        "evidence-h7/H7-stage2-py314-20261223-203413-fff62ab0-rep-02.json",
+        "evidence-h7/H7-stage2-py314-20261223-203413-fff62ab0-rep-03.json",
+        "evidence-h7/H7-stage2-py314-20261223-203413-fff62ab0-startup.json",
+        "evidence-h7/H7-stage2-py314-20261223-203413-fff62ab0-summary.json"
+      ],
+      "mismatch": [],
+      "missing": [],
+      "unexpected": []
+    }
+  }
+}

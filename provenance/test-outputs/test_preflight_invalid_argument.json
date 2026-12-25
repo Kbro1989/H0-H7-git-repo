@@ -1,0 +1,10 @@
+{
+  "test": "invalid_argument",
+  "input_condition": "Invoke pre-flight with --nonexistent-flag",
+  "expected_exit_code": 2,
+  "actual_exit_code": 2,
+  "expected_output_condition": "exit code 2 (argparse usage error)",
+  "actual_output_condition": "exit code 2",
+  "passed": true,
+  "reason": ""
+}

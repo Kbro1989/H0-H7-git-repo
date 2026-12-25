@@ -1,0 +1,10 @@
+{
+  "test": "missing_script",
+  "input_condition": "Delete h7_verify.py",
+  "expected_exit_code": 1,
+  "actual_exit_code": 1,
+  "expected_output_condition": "MISSING/Missing for h7_verify.py and OVERALL: FAIL",
+  "actual_output_condition": "MISSING/Missing present; OVERALL: FAIL present",
+  "passed": true,
+  "reason": ""
+}

@@ -1,0 +1,79 @@
+{
+  "reporting_schema": "h0h7-provenance-test-report/1.0",
+  "scope_limitation": "A passing test establishes the verifier behaves as specified against the published hashes. It does not establish the original H0-H7 experiment's scientific validity.",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "results": [
+    {
+      "test": "valid_baseline",
+      "input_condition": "Repo unmodified; all 9 scripts + 38 evidence match published hashes",
+      "expected_exit_code": 0,
+      "actual_exit_code": 0,
+      "expected_output_condition": "OVERALL: PASS and exit 0",
+      "actual_output_condition": "OVERALL: PASS",
+      "passed": true,
+      "reason": ""
+    },
+    {
+      "test": "modified_script",
+      "input_condition": "Append '# tampered for test' to h6c_repeat_probe.py",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "expected_output_condition": "MISMATCH for h6c_repeat_probe.py and OVERALL: FAIL",
+      "actual_output_condition": "MISMATCH present; OVERALL: FAIL present",
+      "passed": true,
+      "reason": ""
+    },
+    {
+      "test": "missing_script",
+      "input_condition": "Delete h7_verify.py",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "expected_output_condition": "MISSING/Missing for h7_verify.py and OVERALL: FAIL",
+      "actual_output_condition": "MISSING/Missing present; OVERALL: FAIL present",
+      "passed": true,
+      "reason": ""
+    },
+    {
+      "test": "modified_evidence",
+      "input_condition": "Append '# tampered' to evidence-h6c/windows_telemetry.csv",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "expected_output_condition": "MISMATCH for windows_telemetry.csv and OVERALL: FAIL",
+      "actual_output_condition": "MISMATCH present; OVERALL: FAIL present",
+      "passed": true,
+      "reason": ""
+    },
+    {
+      "test": "missing_evidence",
+      "input_condition": "Delete evidence-h6c/H6C-cross-runtime-summary.json",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "expected_output_condition": "MISSING/Missing for H6C-cross-runtime-summary.json and OVERALL: FAIL",
+      "actual_output_condition": "MISSING/Missing present; OVERALL: FAIL present",
+      "passed": true,
+      "reason": ""
+    },
+    {
+      "test": "unexpected_evidence",
+      "input_condition": "Create evidence-h6c/unexpected_test_file.json (not in MANIFEST)",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "expected_output_condition": "UNEXPECTED/Unexpected for unexpected_test_file.json and OVERALL: FAIL",
+      "actual_output_condition": "UNEXPECTED/Unexpected present; OVERALL: FAIL present",
+      "passed": true,
+      "reason": ""
+    },
+    {
+      "test": "invalid_argument",
+      "input_condition": "Invoke verifier with --nonexistent-flag",
+      "expected_exit_code": 2,
+      "actual_exit_code": 2,
+      "expected_output_condition": "exit code 2 (argparse usage error)",
+      "actual_output_condition": "exit code 2",
+      "passed": true,
+      "reason": ""
+    }
+  ]
+}
