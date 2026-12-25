@@ -1,0 +1,139 @@
+{
+  "schema": "wsl-h6c-cross-runtime-summary-1.0",
+  "h6b_baseline": [
+    {
+      "runtime": "stage1-py311",
+      "artifact": "/home/krist/projects/hardware-smoke/evidence/H6B-stage1-py311-20261223-193731-6e3988d8.json"
+    },
+    {
+      "runtime": "stage2-py314",
+      "artifact": "/home/krist/projects/hardware-smoke/evidence/H6B-stage2-py314-20261223-193913-dd9b435c.json"
+    }
+  ],
+  "runtimes": [
+    {
+      "runtime": "stage1-py311",
+      "summary_path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-summary.json",
+      "summary_sha256": "a6e6f862f9fc9f84bad404ac8aba0e5edc0bb03a84d401eef4c1c6c37d02efa1",
+      "iterations_planned": 10,
+      "iterations_completed": 10,
+      "iterations_ok": 10,
+      "iterations_error": 0,
+      "solver_errors": 0,
+      "cleanup_failures": 0,
+      "sync_failures": 0,
+      "classification": "stable_within_band",
+      "thresholds": {
+        "growth_flag_mib": 16.0,
+        "retain_band_mib": 1.0
+      },
+      "baseline_post_cleanup_used_mib_iter1": 996.5,
+      "post_cleanup_used_mib_series": [
+        996.5,
+        996.5,
+        996.5,
+        996.5,
+        996.5,
+        996.5,
+        996.5,
+        996.5,
+        996.5,
+        996.5
+      ],
+      "max_pre_cleanup_used_mib": 1000.5,
+      "max_pre_cleanup_iteration": 1,
+      "post_cleanup_within_1mib_of_first": true,
+      "cumulative_delta_mib_from_iter1": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "config_sha256": "d637390d4247e5f8136d229bd8c2a14bd757e978ec7295a89ddacb88e0969ebb",
+      "source_commit": "bf2d342bb0bd651cbb630cecec7b2e856ece7216",
+      "iteration_files": 10,
+      "hash_mismatches_vs_h6b": [],
+      "config_mismatch_count": 0,
+      "runtime_ok": true
+    },
+    {
+      "runtime": "stage2-py314",
+      "summary_path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-summary.json",
+      "summary_sha256": "848cd926480e2f6d65bf01af12edb877f23f4c5b5c9b82902ebdf9a059ac27d0",
+      "iterations_planned": 10,
+      "iterations_completed": 10,
+      "iterations_ok": 10,
+      "iterations_error": 0,
+      "solver_errors": 0,
+      "cleanup_failures": 0,
+      "sync_failures": 0,
+      "classification": "stable_within_band",
+      "thresholds": {
+        "growth_flag_mib": 16.0,
+        "retain_band_mib": 1.0
+      },
+      "baseline_post_cleanup_used_mib_iter1": 998.5,
+      "post_cleanup_used_mib_series": [
+        998.5,
+        998.5,
+        998.5,
+        998.5,
+        998.5,
+        998.5,
+        998.5,
+        998.5,
+        998.5,
+        998.5
+      ],
+      "max_pre_cleanup_used_mib": 1002.5,
+      "max_pre_cleanup_iteration": 1,
+      "post_cleanup_within_1mib_of_first": true,
+      "cumulative_delta_mib_from_iter1": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "config_sha256": "d637390d4247e5f8136d229bd8c2a14bd757e978ec7295a89ddacb88e0969ebb",
+      "source_commit": "bf2d342bb0bd651cbb630cecec7b2e856ece7216",
+      "iteration_files": 10,
+      "hash_mismatches_vs_h6b": [],
+      "config_mismatch_count": 0,
+      "runtime_ok": true
+    }
+  ],
+  "config_sha256_set": [
+    "d637390d4247e5f8136d229bd8c2a14bd757e978ec7295a89ddacb88e0969ebb"
+  ],
+  "single_config_across_runtimes": true,
+  "windows_telemetry": {
+    "path": "/home/krist/projects/hardware-smoke/evidence-h6c/windows_telemetry.csv",
+    "sha256": "17ac41cf025bea8aa3a494db4509c898b6a846231b10087946fe6699ff133bd5",
+    "line_count": 18,
+    "first_line": "2026-12-23T19:55:03Z | 68, 1273, 6144, 83, 49.97, P0 | 28156, C:\\ProgramData\\Jagex\\launcher\\rs2client.exe, [N/A]",
+    "last_line": "2026-12-23T19:55:41Z | 47, 1273, 6144, 83, 47.58, P0 | 28156, C:\\ProgramData\\Jagex\\launcher\\rs2client.exe, [N/A]"
+  },
+  "checks": {
+    "two_runtimes_present": true,
+    "ten_iterations_each": true,
+    "all_iterations_ok": true,
+    "no_solver_or_cleanup_or_sync_failures": true,
+    "no_unexplained_growth": true,
+    "source_hashes_match_h6b": true,
+    "single_config_across_runtimes": true,
+    "windows_telemetry_recorded": true
+  },
+  "verdict": "PASS"
+}

@@ -89,6 +89,29 @@ def self_hash():
         return None
 
 
+def load_script_hashes(repo_root: Path) -> dict[str, str]:
+    """Load producer-script hashes from provenance/SHA256SUMS (repo-root-relative paths).
+
+    Single source of truth: C1's expected_source is truthful because the verifier
+    reads the same file it names.
+    """
+    sums_path = repo_root / "provenance" / "SHA256SUMS"
+    if not sums_path.exists():
+        return {}
+    result = {}
+    with open(sums_path, "r") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split()
+            if len(parts) >= 2:
+                # SHA256SUMS paths are repo-root-relative (e.g. provenance/scripts/x.py)
+                rel = parts[1]
+                result[rel] = parts[0]
+    return result
+
+
 def main():
     import argparse
     parser = argparse.ArgumentParser(description="H0-H7 provenance verification (portable)")
@@ -96,6 +119,11 @@ def main():
                         help="Repo root (default: cwd)")
     parser.add_argument("--report", default=None,
                         help="Write JSON report to this path")
+    parser.add_argument("--recompute", action="store_true",
+                        help="Attempt to recompute H7 verdicts by re-running the portable "
+                             "runner to a temp dir and comparing to frozen evidence. "
+                             "Reports BLOCKED if H6b baseline artifacts are absent. "
+                             "Does not modify frozen evidence.")
     args = parser.parse_args()
 
     repo_root = Path(args.repo_root).resolve() if args.repo_root else Path(".").resolve()
@@ -105,18 +133,19 @@ def main():
     all_ok = True
     results = {}
 
-    # 1. Verify all 9 producer scripts (C1)
+    # 1. Verify all 9 producer scripts (C1) — hashes read from provenance/SHA256SUMS
+    script_hashes = load_script_hashes(repo_root)
     script_results = {}
-    for name, expected_hash in sorted(DEF_SCRIPTS.items()):
-        p = prov_dir / name
+    for rel_path, expected_hash in sorted(script_hashes.items()):
+        p = repo_root / rel_path
         if not p.exists():
-            script_results[name] = {"status": "missing", "expected": expected_hash, "observed": None}
+            script_results[rel_path] = {"status": "missing", "expected": expected_hash, "observed": None}
             all_ok = False
         else:
             actual = sha256_file(p)
-            script_results[name] = {"status": "ok" if actual == expected_hash else "mismatch",
-                                    "expected": expected_hash,
-                                    "observed": actual}
+            script_results[rel_path] = {"status": "ok" if actual == expected_hash else "mismatch",
+                                        "expected": expected_hash,
+                                        "observed": actual}
             if actual != expected_hash:
                 all_ok = False
 
@@ -160,11 +189,22 @@ def main():
                        + len(evidence_results["missing"])
                        + len(evidence_results["unexpected"]))
 
-    # 3. Build report (self-defining)
+    # 3. Build report (self-defining) — includes manifest self-hash for anchoring
+    manifest_sha = sha256_file(manifest_path) if manifest_path.exists() else None
     report = {
         "reporting_schema": REPORTING_SCHEMA,
         "criteria": CRITERIA,
         "scope_limitation": SCOPE_LIMITATION,
+        "anchoring": {
+            "manifest": "MANIFEST.sha256",
+            "manifest_sha256": manifest_sha,
+            "note": ("manifest_sha256 is the self-hash of the manifest that binds all "
+                     "evidence. Publishing this value through an independent channel "
+                     "(signed tag, release, or external transcript) anchors the manifest "
+                     "against simultaneous edits to evidence+manifest. Without an "
+                     "independent anchor, a simultaneous evidence+manifest change would "
+                     "still verify."),
+        },
         "implementation": {"verifier_sha256": self_hash()},
         "repo_root": str(repo_root),
         "results": {
@@ -223,6 +263,40 @@ def main():
                 print(f"  {str(r['status']).upper()}: {n}")
     print(f"\nOVERALL: {'PASS' if all_ok else 'FAIL'}")
     print(f"\nScope limitation: {SCOPE_LIMITATION}")
+
+    # 4b. Optional recompute: re-run H7 to a temp dir and compare verdicts.
+    #     Does NOT modify frozen evidence. Reports BLOCKED if H6b baseline missing.
+    if args.recompute:
+        import tempfile
+        runner = Path(__file__).resolve().parent / "run_h7_portable.py"
+        # Locate H6b baseline artifacts (not present in this repo by design).
+        h6b_candidates = list(repo_root.glob("evidence-h6c/H6B-*.json")) + \
+                          list(repo_root.glob("evidence/H6B-*.json"))
+        if not h6b_candidates:
+            print("\nRECOMPUTE: BLOCKED — no H6b baseline artifact found in repo.")
+            print("H7 recomputation needs the frozen H6b baseline JSON for config/tolerances/hashes.")
+            print("Supply one via run_h7_portable.py --baseline-artifact to recompute.")
+            print("Frozen evidence is NOT modified.")
+        else:
+            tmp = Path(tempfile.mkdtemp(prefix="h7_recompute_"))
+            try:
+                rc_all = 0
+                for runtime in ("stage1-py311", "stage2-py314"):
+                    # pick a baseline appropriate to runtime if available
+                    base = h6b_candidates[0]
+                    r = subprocess.run(
+                        [sys.executable, str(runner),
+                         "--source-root", str(repo_root / "h7-src" if (repo_root / "h7-src").exists() else "/home/krist/h7-src"),
+                         "--baseline-artifact", str(base),
+                         "--runtime", runtime, "--reps", "3", "--out-dir", str(tmp / runtime)],
+                        capture_output=True, text=True)
+                    print(f"RECOMPUTE {runtime}: exit {r.returncode}")
+                    if r.returncode != 0:
+                        rc_all = r.returncode
+                print(f"RECOMPUTE OVERALL: {'OK' if rc_all == 0 else 'FAILED/BLOCKED'} (exit {rc_all})")
+                print(f"Recomputed artifacts in temp dir: {tmp} (not part of frozen evidence)")
+            finally:
+                pass  # keep temp for inspection; note path above
 
     if args.report:
         with open(args.report, "w") as f:

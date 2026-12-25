@@ -1,0 +1,109 @@
+{
+  "schema": "wsl-h7-cross-runtime-summary-1.0",
+  "h7_fresh_source": "/home/krist/h7-src",
+  "frozen_commit": "bf2d342bb0bd651cbb630cecec7b2e856ece7216",
+  "runtimes": [
+    {
+      "runtime": "stage1-py311",
+      "summary_path": "/home/krist/projects/hardware-smoke/evidence-h7/H7-stage1-py311-20261223-203356-385ba81d-summary.json",
+      "summary_sha256": "d9cb6f873c3b26a580cec9768ce6f0a62450b662c0776af68f7bd86f448f9f2d",
+      "reps_planned": 3,
+      "reps_ok": 3,
+      "reps_error": 0,
+      "solver_failures": 0,
+      "comparison_failures": 0,
+      "sync_failures": 0,
+      "cleanup_failures": 0,
+      "classification": "stable_within_band",
+      "post_cleanup_series": [
+        1000.5,
+        1002.5,
+        1002.5
+      ],
+      "deltas": [
+        0.0,
+        2.0,
+        2.0
+      ],
+      "max_cumulative_delta_mib": 2.0,
+      "deltas_stabilized": true,
+      "config_sha256": "d637390d4247e5f8136d229bd8c2a14bd757e978ec7295a89ddacb88e0969ebb",
+      "git_head": "bf2d342bb0bd651cbb630cecec7b2e856ece7216",
+      "source_commit_matches": true,
+      "hashes_match_h6b": true,
+      "reproduction_checks": {
+        "all_reps_ok": true,
+        "all_comparisons_ok": true,
+        "memory_no_unexplained_growth": true,
+        "no_unexplained_growth": true,
+        "source_commit_matches_frozen": true,
+        "source_hashes_match_h6b": true
+      },
+      "memory_ok": true,
+      "reproduction_ok": true,
+      "runtime_ok": true
+    },
+    {
+      "runtime": "stage2-py314",
+      "summary_path": "/home/krist/projects/hardware-smoke/evidence-h7/H7-stage2-py314-20261223-203413-fff62ab0-summary.json",
+      "summary_sha256": "c747269f55d4d7942e23b9c7bcec03453f8a2a2eaa884c4ca474f9cf8fbecca5",
+      "reps_planned": 3,
+      "reps_ok": 3,
+      "reps_error": 0,
+      "solver_failures": 0,
+      "comparison_failures": 0,
+      "sync_failures": 0,
+      "cleanup_failures": 0,
+      "classification": "stable_within_band",
+      "post_cleanup_series": [
+        1002.5,
+        1004.5,
+        1004.5
+      ],
+      "deltas": [
+        0.0,
+        2.0,
+        2.0
+      ],
+      "max_cumulative_delta_mib": 2.0,
+      "deltas_stabilized": true,
+      "config_sha256": "d637390d4247e5f8136d229bd8c2a14bd757e978ec7295a89ddacb88e0969ebb",
+      "git_head": "bf2d342bb0bd651cbb630cecec7b2e856ece7216",
+      "source_commit_matches": true,
+      "hashes_match_h6b": true,
+      "reproduction_checks": {
+        "all_reps_ok": true,
+        "all_comparisons_ok": true,
+        "memory_no_unexplained_growth": true,
+        "no_unexplained_growth": true,
+        "source_commit_matches_frozen": true,
+        "source_hashes_match_h6b": true
+      },
+      "memory_ok": true,
+      "reproduction_ok": true,
+      "runtime_ok": true
+    }
+  ],
+  "config_sha256_set": [
+    "d637390d4247e5f8136d229bd8c2a14bd757e978ec7295a89ddacb88e0969ebb"
+  ],
+  "single_config_across_runtimes": true,
+  "h0h6_unchanged": {
+    "before_snapshot": "/home/krist/projects/hardware-smoke/evidence-h7/H7-pre-h0h6-before.json",
+    "artifact_count_before": 30,
+    "missing": [],
+    "added": [],
+    "changed": [],
+    "unchanged": true
+  },
+  "checks": {
+    "two_h7_runtimes_present": true,
+    "three_independent_reps_each": true,
+    "all_solver_and_comparisons_pass": true,
+    "memory_no_unexplained_growth": true,
+    "source_identity_matches_frozen_bf2d342": true,
+    "single_config_across_runtimes": true,
+    "h0h6_artifacts_unchanged": true
+  },
+  "verdict": "PASS"
+}

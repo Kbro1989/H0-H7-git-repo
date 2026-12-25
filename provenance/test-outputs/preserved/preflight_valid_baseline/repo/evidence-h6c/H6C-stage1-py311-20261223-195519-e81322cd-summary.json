@@ -1,0 +1,142 @@
+{
+  "schema": "wsl-h6c-summary-1.0",
+  "run_id": "H6C-stage1-py311-20261223-195519-e81322cd",
+  "runtime": "stage1-py311",
+  "producer": {
+    "producer_path": "/mnt/c/Users/krist/.gemini/antigravity-cli/brain/83ae86af-fa22-40b4-8329-447a428d9e96/scratch/h6c_repeat_probe.py",
+    "producer_sha256": "a589540c5363fe94237fd593ade5cc9141cd58bf16115d0df27edd901080239e",
+    "producer_version": "h6c-repeat-probe-1.0.0"
+  },
+  "baseline_h6b_artifact": {
+    "path": "/home/krist/projects/hardware-smoke/evidence/H6B-stage1-py311-20261223-193731-6e3988d8.json",
+    "sha256": "a9bbce1e5e94835b6a78aed1ebbe50b38364c38ec3a67be72237e4427692f07d"
+  },
+  "source_identity": {
+    "source_root": "/home/krist/ql-baseline",
+    "declared_source_commit": "bf2d342bb0bd651cbb630cecec7b2e856ece7216",
+    "file_sha256": {
+      "quantumlab/solvers/split_operator.py": "b56ad47525649e513637040d815596ae634a74748f9a44a3e0a74910ce074f7a",
+      "quantumlab/solvers/split_step_3d_gpu.py": "817c6bcb0b1bde96219377fd36355ceedd5cb635d2f8579aeaf4ff7db4ad2640",
+      "quantumlab/solvers/split_step_3d.py": "189b242eee9485c58b1ea7297a5ba974c5136225b312f92ede91b35797ed378a",
+      "quantumlab/solvers/backends.py": "57f2691ec9efe25a5bff7097561ec6dc01b85875b6a0fe432efcbd0151ac2cc9",
+      "quantumlab/core/grid.py": "7dbad782d2c1d3116c9c7364b74745d82757caaa242ef681f79a4491c2edad40",
+      "quantumlab/core/wavefunction.py": "10893d2f0531c95c41e9d9595d1ee04b78ee704cc61875c109ed089be01f0898",
+      "quantumlab/core/spectral.py": "85e62ac5f733aaaf8b6b65b3dc4649c29db8de98585e7600b99c8f4e5311070c",
+      "quantumlab/potentials/barriers.py": "913ad6b4043529f8e13d24213901d7edb77fa0b6e8cc4c33e665abbb88f21d75",
+      "quantumlab/observables/expectation.py": "8c80ac821a98569c0f969e6fee127d6277fd05d750f54a70698f2162b08cff3c"
+    },
+    "mismatches_vs_h6b": {}
+  },
+  "config_sha256": "d637390d4247e5f8136d229bd8c2a14bd757e978ec7295a89ddacb88e0969ebb",
+  "iterations_planned": 10,
+  "iterations_completed": 10,
+  "iterations_ok": 10,
+  "iterations_error": 0,
+  "solver_errors": 0,
+  "cleanup_failures": 0,
+  "sync_failures": 0,
+  "memory": {
+    "start": {
+      "free_bytes": 5403312128,
+      "total_bytes": 6441926656,
+      "used_mib": 990.5,
+      "allocated_mib": null,
+      "reserved_mib": null,
+      "allocator_fields_na_reason": "allocated_memory_unavailable:AttributeError;reserved_memory_unavailable:AttributeError"
+    },
+    "nvidia_smi_start": {
+      "status": "OK",
+      "na_reason": null,
+      "gpu": {
+        "name": "NVIDIA RTX A1000 6GB Laptop GPU",
+        "nvidia_driver_version": "597.06",
+        "memory_used_mib": 1353.0,
+        "memory_total_mib": 6144.0,
+        "memory_free_mib": 4649.0,
+        "pstate": "P0",
+        "utilization_gpu_pct": 96.0,
+        "temperature_c": 82.0,
+        "power_draw_w": "54.15"
+      },
+      "compute_apps": [
+        {
+          "pid": 434,
+          "process_name": "[Not Found]",
+          "used_gpu_memory_mib": null,
+          "used_gpu_memory_na_reason": "[N/A]"
+        }
+      ]
+    },
+    "post_cleanup_used_mib_series": [
+      996.5,
+      996.5,
+      996.5,
+      996.5,
+      996.5,
+      996.5,
+      996.5,
+      996.5,
+      996.5,
+      996.5
+    ],
+    "pre_cleanup_peak_used_mib_series": [
+      1000.5,
+      1000.5,
+      1000.5,
+      1000.5,
+      1000.5,
+      1000.5,
+      1000.5,
+      1000.5,
+      1000.5,
+      1000.5
+    ],
+    "baseline_post_cleanup_used_mib_iter1": 996.5,
+    "cumulative_delta_mib_from_iter1": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_pre_cleanup_used_mib": 1000.5,
+    "max_pre_cleanup_iteration": 1,
+    "classification": "stable_within_band",
+    "classification_thresholds": {
+      "growth_flag_mib": 16.0,
+      "retain_band_mib": 1.0
+    },
+    "vram_return_to_initial_required": false,
+    "post_cleanup_within_1mib_of_first": true
+  },
+  "nvidia_smi_end": {
+    "status": "OK",
+    "na_reason": null,
+    "gpu": {
+      "name": "NVIDIA RTX A1000 6GB Laptop GPU",
+      "nvidia_driver_version": "597.06",
+      "memory_used_mib": 1359.0,
+      "memory_total_mib": 6144.0,
+      "memory_free_mib": 4643.0,
+      "pstate": "P0",
+      "utilization_gpu_pct": 79.0,
+      "temperature_c": 83.0,
+      "power_draw_w": "54.66"
+    },
+    "compute_apps": [
+      {
+        "pid": 434,
+        "process_name": "[Not Found]",
+        "used_gpu_memory_mib": null,
+        "used_gpu_memory_na_reason": "[N/A]"
+      }
+    ]
+  },
+  "scope_note": "Repeated execution of the H6b configuration only: SplitOperatorSolver (numpy/cupy) and SplitStep3DGPU on Grid3D/Gaussian3DBarrier, 10 iterations. Does NOT validate all QuantumLab solvers, visualization, stationary, or uncontended performance. CuPy 14.2.0 exposes no pool status API; accounting uses memGetInfo plus allocated_memory/reserved_memory when available.",
+  "ended_ts_utc": "2026-12-23T19:55:27.621783Z"
+}

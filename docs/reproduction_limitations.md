@@ -32,4 +32,28 @@ See: https://github.com/Kbro1989/H0-H7-git-repo
 7. Compare against the published tolerance thresholds and memory classification.
 
 ---
+
+## Correction (Dec 25, 2026): evidence coverage, recompute blocker, telemetry caveat
+
+### Evidence coverage
+This repository physically contains **H6C** (26 files) and **H7** (12 files) only.
+**H0–H5 and H6a/H6b artifact files are NOT present** in this repo; they are
+historical references. An outside reader cannot verify those stages from here.
+H7 recomputation is **BLOCKED** on the H6b baseline artifact(s) that H7 needs for
+frozen config/tolerances/hashes — those are also absent. No stand-in is
+substituted; the portable verifier reports the blocker explicitly
+(`h7_verify_portable.py --recompute`).
+
+### Telemetry caveat (windows_telemetry.csv)
+The telemetry samples GPU utilization while the RuneScape client
+(`rs2client.exe`) was running on the GPU, with substantial client utilization in
+the rows. These samples are **not uncontended benchmarks** and must not be read
+as GPU performance measurements; they are contextual telemetry from the H6C
+window. They should not be treated as performance evidence.
+
+### Licensing
+No LICENSE file is present. License selection is the owner's decision and is not
+assumed here.
+
+---
 *This document describes the limitations of the existing H7 evidence. It does not authorize any modifications to the H0–H7 artifacts or the CPD audit repo.*

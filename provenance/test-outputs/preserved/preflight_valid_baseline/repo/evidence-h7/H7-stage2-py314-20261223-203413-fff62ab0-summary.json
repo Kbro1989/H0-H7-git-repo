@@ -1,0 +1,128 @@
+{
+  "schema": "wsl-h7-summary-1.0",
+  "run_id": "H7-stage2-py314-20261223-203413-fff62ab0",
+  "runtime": "stage2-py314",
+  "producer": {
+    "producer_path": "/mnt/c/Users/krist/.gemini/antigravity-cli/brain/83ae86af-fa22-40b4-8329-447a428d9e96/scratch/h7_reproduce_probe.py",
+    "producer_sha256": "bbee5e9ce26d4e6e41e690d3278a9ff163eec009bf3656c95abff8377c299e8d",
+    "producer_version": "h7-reproduce-probe-1.0.0"
+  },
+  "baseline_h6b_artifact": {
+    "path": "/home/krist/projects/hardware-smoke/evidence/H6B-stage2-py314-20261223-193913-dd9b435c.json",
+    "sha256": "dcf5bd9795cd0c3957411d882b85c5e8a3ba2b05194f1a0f89aaa0e3560dfdff"
+  },
+  "source_identity": {
+    "source_root": "/home/krist/h7-src",
+    "git_head": "bf2d342bb0bd651cbb630cecec7b2e856ece7216",
+    "declared_source_commit": "bf2d342bb0bd651cbb630cecec7b2e856ece7216",
+    "file_sha256": {
+      "quantumlab/solvers/split_operator.py": "b56ad47525649e513637040d815596ae634a74748f9a44a3e0a74910ce074f7a",
+      "quantumlab/solvers/split_step_3d_gpu.py": "817c6bcb0b1bde96219377fd36355ceedd5cb635d2f8579aeaf4ff7db4ad2640",
+      "quantumlab/solvers/split_step_3d.py": "189b242eee9485c58b1ea7297a5ba974c5136225b312f92ede91b35797ed378a",
+      "quantumlab/solvers/backends.py": "57f2691ec9efe25a5bff7097561ec6dc01b85875b6a0fe432efcbd0151ac2cc9",
+      "quantumlab/core/grid.py": "7dbad782d2c1d3116c9c7364b74745d82757caaa242ef681f79a4491c2edad40",
+      "quantumlab/core/wavefunction.py": "10893d2f0531c95c41e9d9595d1ee04b78ee704cc61875c109ed089be01f0898",
+      "quantumlab/core/spectral.py": "85e62ac5f733aaaf8b6b65b3dc4649c29db8de98585e7600b99c8f4e5311070c",
+      "quantumlab/potentials/barriers.py": "913ad6b4043529f8e13d24213901d7edb77fa0b6e8cc4c33e665abbb88f21d75",
+      "quantumlab/observables/expectation.py": "8c80ac821a98569c0f969e6fee127d6277fd05d750f54a70698f2162b08cff3c"
+    },
+    "mismatches_vs_h6b": {}
+  },
+  "config_sha256": "d637390d4247e5f8136d229bd8c2a14bd757e978ec7295a89ddacb88e0969ebb",
+  "reps_planned": 3,
+  "reps_completed": 3,
+  "reps_ok": 3,
+  "reps_error": 0,
+  "solver_failures": 0,
+  "comparison_failures": 0,
+  "sync_failures": 0,
+  "cleanup_failures": 0,
+  "memory": {
+    "start": {
+      "free_bytes": 5403312128,
+      "total_bytes": 6441926656,
+      "used_mib": 990.5,
+      "allocated_mib": null,
+      "reserved_mib": null,
+      "allocator_fields_na_reason": "allocated_memory_unavailable:AttributeError;reserved_memory_unavailable:AttributeError"
+    },
+    "nvidia_smi_start": {
+      "status": "OK",
+      "na_reason": null,
+      "gpu": {
+        "name": "NVIDIA RTX A1000 6GB Laptop GPU",
+        "nvidia_driver_version": "597.06",
+        "memory_used_mib": 1290.0,
+        "memory_total_mib": 6144.0,
+        "memory_free_mib": 4712.0,
+        "pstate": "P5",
+        "utilization_gpu_pct": 43.0,
+        "temperature_c": 58.0,
+        "power_draw_w": "18.13"
+      },
+      "compute_apps": [
+        {
+          "pid": 978,
+          "process_name": "[Not Found]",
+          "used_gpu_memory_mib": null,
+          "used_gpu_memory_na_reason": "[N/A]"
+        }
+      ]
+    },
+    "post_cleanup_used_mib_series": [
+      1002.5,
+      1004.5,
+      1004.5
+    ],
+    "baseline_post_cleanup_used_mib_rep1": 1002.5,
+    "cumulative_delta_mib_from_rep1": [
+      0.0,
+      2.0,
+      2.0
+    ],
+    "max_cumulative_delta_mib": 2.0,
+    "deltas_stabilized": true,
+    "max_pre_cleanup_used_mib": 1004.5,
+    "classification": "stable_within_band",
+    "classification_thresholds": {
+      "growth_flag_mib": 16.0,
+      "retain_band_mib": 1.0
+    },
+    "post_cleanup_within_1mib_of_first": false,
+    "vram_return_to_initial_required": false
+  },
+  "nvidia_smi_end": {
+    "status": "OK",
+    "na_reason": null,
+    "gpu": {
+      "name": "NVIDIA RTX A1000 6GB Laptop GPU",
+      "nvidia_driver_version": "597.06",
+      "memory_used_mib": 1302.0,
+      "memory_total_mib": 6144.0,
+      "memory_free_mib": 4700.0,
+      "pstate": "P5",
+      "utilization_gpu_pct": 41.0,
+      "temperature_c": 57.0,
+      "power_draw_w": "17.75"
+    },
+    "compute_apps": [
+      {
+        "pid": 978,
+        "process_name": "[Not Found]",
+        "used_gpu_memory_mib": null,
+        "used_gpu_memory_na_reason": "[N/A]"
+      }
+    ]
+  },
+  "reproduction_checks": {
+    "all_reps_ok": true,
+    "all_comparisons_ok": true,
+    "memory_no_unexplained_growth": true,
+    "no_unexplained_growth": true,
+    "source_commit_matches_frozen": true,
+    "source_hashes_match_h6b": true
+  },
+  "scope_note": "Independent reproduction from a fresh checkout using a new probe. Reads H6b only for the frozen configuration, tolerances, and source hashes; does not execute or modify H6b/H6c artifacts. CuPy 14.2.0 exposes no pool/allocator introspection APIs; accounting uses memGetInfo.",
+  "ended_ts_utc": "2026-12-23T20:34:28.556229Z",
+  "reproduction_ok": true
+}

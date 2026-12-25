@@ -1,0 +1,28 @@
+Harden provenance verification: temp-copy tampering, honest recompute blocker,
+anchored manifest
+
+- README: correct evidence coverage — repo physically holds H6C (26) + H7 (12)
+  only; H0-H5/H6a/H6b are historical references with no artifacts here.
+  Add telemetry caveat (windows_telemetry.csv sampled with rs2client.exe on the
+  GPU, not uncontended benchmarks), remove contact details from the public
+  README, and document honest reproducibility limits.
+- docs/reproduction_limitations.md: append Dec-25 correction (evidence coverage,
+  telemetry caveat, no LICENSE present).
+- provenance/h7_verify_portable.py: read producer-script hashes from
+  provenance/SHA256SUMS instead of hardcoded DEF_SCRIPTS (C1 expected_source is
+  now truthful); add manifest_sha256 self-hash for anchoring; add --recompute
+  that reports BLOCKED when the H6b baseline is absent (no stand-in substituted).
+- provenance/run_h7_portable.py (new): portable H7 runner with explicit CLI args,
+  no hardcoded/scratch paths, writes only to --out-dir, reports the H6b blocker.
+- test_preflight.py / test_verifier.py: copy repo to temp dir, tamper the COPY,
+  preserve the tampered copy under test-outputs/preserved/ instead of restoring
+  or deleting — originals never modified; a killed run cannot alter evidence.
+- provenance/REPORTING_CONTRACT.md: add §3b (harness preservation) and §3c
+  (recompute BLOCKED status).
+- test-outputs/*.json: update input_condition to reflect temp-copy behavior.
+
+Note: verdict recomputation remains BLOCKED on missing H6b baseline artifacts
+(absent from this repo); integrity of the 38 in-repo evidence files and 9
+producer scripts remains verifiable via MANIFEST.sha256 / SHA256SUMS.
+
+Signed-off-by: Kevin Browder <kristain33rs@gmail.com>

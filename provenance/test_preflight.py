@@ -2,7 +2,9 @@
 """
 H0-H7 pre-flight verification test suite — pure Python, re-runnable.
 
-Each test records a self-defining pass condition:
+Runs every adversarial test against a TEMPORARY COPY of the repo, so a killed run
+cannot leave the real evidence/scripts altered. Each test records a self-defining
+pass condition:
   test, input_condition, expected_exit_code, actual_exit_code,
   expected_output_condition, actual_output_condition, passed, reason
 
@@ -17,12 +19,13 @@ import json
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PREFLIGHT = REPO_ROOT / "provenance" / "wrappers" / "h7_preflight_portable.py"
 OUT_DIR = REPO_ROOT / "provenance" / "test-outputs"
-BACKUP_DIR = REPO_ROOT / "provenance" / "test-outputs" / ".backups"
+PRESERVE_DIR = OUT_DIR / "preserved"
 
 REPORTING_SCHEMA = "h0h7-provenance-test-report/1.0"
 
@@ -32,25 +35,43 @@ SCOPE_LIMITATION = (
     "scientific validity."
 )
 
-SCRIPTS_DIR = REPO_ROOT / "provenance" / "scripts"
+
+def make_temp_repo():
+    """Copy repo (minus .git and test-outputs) to a temp dir. Returns temp root."""
+    tmp = Path(tempfile.mkdtemp(prefix="h0h7_preflight_"))
+    for item in REPO_ROOT.iterdir():
+        if item.name == ".git":
+            continue
+        dst = tmp / item.name
+        if item.is_dir():
+            shutil.copytree(item, dst, dirs_exist_ok=True,
+                            ignore=shutil.ignore_patterns("test-outputs", ".backups"))
+        else:
+            shutil.copy2(item, dst)
+    return tmp
 
 
-def run_preflight(*extra_args):
-    cmd = [sys.executable, str(PREFLIGHT), *extra_args]
-    r = subprocess.run(cmd, capture_output=True, text=True, cwd=REPO_ROOT)
-    return r.returncode, r.stdout + r.stderr
-
-
-def backup(path):
-    rel = path.relative_to(REPO_ROOT)
-    dest = BACKUP_DIR / rel
+def preserve(tmp, test_id):
+    """Move the temp repo (with its tampered files) to a preserved dir instead of deleting."""
+    dest = PRESERVE_DIR / f"preflight_{test_id}" / "repo"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(path, dest)
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.move(str(tmp), str(dest))
+    print(f"  preserved tampered repo -> {dest}")
     return dest
 
 
-def restore(rel_path, backup_path):
-    shutil.copy2(backup_path, REPO_ROOT / rel_path)
+def cleanup(tmp, test_id):
+    """Preserve the temp repo (tampered state) rather than delete it."""
+    if tmp.exists():
+        preserve(tmp, test_id)
+
+
+def run_preflight(repo_root, *extra_args):
+    cmd = [sys.executable, str(PREFLIGHT), "--repo-root", str(repo_root), *extra_args]
+    r = subprocess.run(cmd, capture_output=True, text=True, cwd=repo_root)
+    return r.returncode, r.stdout + r.stderr
 
 
 def make_record(test_id, input_condition, expected_rc, actual_rc,
@@ -68,29 +89,33 @@ def make_record(test_id, input_condition, expected_rc, actual_rc,
 
 
 def test_valid_baseline():
-    rc, out = run_preflight()
-    passed = rc == 0 and "OVERALL: PASS" in out
-    return make_record(
-        "valid_baseline",
-        "Repo unmodified; all 9 scripts + 38 evidence match published hashes",
-        0, rc,
-        "OVERALL: PASS and exit 0",
-        "OVERALL: PASS" if "OVERALL: PASS" in out else "no OVERALL: PASS",
-        passed,
-    )
+    tmp = make_temp_repo()
+    try:
+        rc, out = run_preflight(tmp)
+        passed = rc == 0 and "OVERALL: PASS" in out
+        return make_record(
+            "valid_baseline",
+            "Temp copy unmodified; all 9 scripts + 38 evidence match published hashes",
+            0, rc,
+            "OVERALL: PASS and exit 0",
+            "OVERALL: PASS" if "OVERALL: PASS" in out else "no OVERALL: PASS",
+            passed,
+        )
+    finally:
+        cleanup(tmp, "valid_baseline")
 
 
 def test_modified_script():
-    target = SCRIPTS_DIR / "h6c_repeat_probe.py"
-    bak = backup(target)
+    tmp = make_temp_repo()
     try:
+        target = tmp / "provenance" / "scripts" / "h6c_repeat_probe.py"
         with open(target, "ab") as f:
             f.write(b"\n# tampered for test\n")
-        rc, out = run_preflight()
+        rc, out = run_preflight(tmp)
         passed = rc == 1 and "MISMATCH" in out and "h6c_repeat_probe" in out and "OVERALL: FAIL" in out
         return make_record(
             "modified_script",
-            "Append '# tampered for test' to h6c_repeat_probe.py",
+            "Append '# tampered for test' to h6c_repeat_probe.py in temp copy",
             1, rc,
             "MISMATCH for h6c_repeat_probe.py and OVERALL: FAIL",
             ("MISMATCH present" if "MISMATCH" in out else "no MISMATCH")
@@ -98,19 +123,18 @@ def test_modified_script():
             passed,
         )
     finally:
-        restore("provenance/scripts/h6c_repeat_probe.py", bak)
+        cleanup(tmp, "modified_script")
 
 
 def test_missing_script():
-    target = SCRIPTS_DIR / "h7_verify.py"
-    bak = backup(target)
+    tmp = make_temp_repo()
     try:
-        target.unlink()
-        rc, out = run_preflight()
+        (tmp / "provenance" / "scripts" / "h7_verify.py").unlink()
+        rc, out = run_preflight(tmp)
         passed = rc == 1 and ("MISSING" in out or "Missing" in out) and "h7_verify" in out and "OVERALL: FAIL" in out
         return make_record(
             "missing_script",
-            "Delete h7_verify.py",
+            "Delete h7_verify.py in temp copy",
             1, rc,
             "MISSING/Missing for h7_verify.py and OVERALL: FAIL",
             ("MISSING/Missing present" if ("MISSING" in out or "Missing" in out) else "no MISSING/Missing")
@@ -118,23 +142,23 @@ def test_missing_script():
             passed,
         )
     finally:
-        restore("provenance/scripts/h7_verify.py", bak)
+        cleanup(tmp, "missing_script")
 
 
 def test_modified_evidence():
-    target = REPO_ROOT / "evidence-h6c" / "windows_telemetry.csv"
+    tmp = make_temp_repo()
+    target = tmp / "evidence-h6c" / "windows_telemetry.csv"
     if not target.exists():
-        return make_record("modified_evidence", "no windows_telemetry.csv present",
+        return make_record("modified_evidence", "no windows_telemetry.csv in temp copy",
                           0, 0, "skipped", "skipped", True, "skipped: file absent")
-    bak = backup(target)
     try:
         with open(target, "ab") as f:
             f.write(b"\n# tampered\n")
-        rc, out = run_preflight()
+        rc, out = run_preflight(tmp)
         passed = rc == 1 and "MISMATCH" in out and "windows_telemetry" in out and "OVERALL: FAIL" in out
         return make_record(
             "modified_evidence",
-            "Append '# tampered' to evidence-h6c/windows_telemetry.csv",
+            "Append '# tampered' to evidence-h6c/windows_telemetry.csv in temp copy",
             1, rc,
             "MISMATCH for windows_telemetry.csv and OVERALL: FAIL",
             ("MISMATCH present" if "MISMATCH" in out else "no MISMATCH")
@@ -142,22 +166,22 @@ def test_modified_evidence():
             passed,
         )
     finally:
-        restore("evidence-h6c/windows_telemetry.csv", bak)
+        cleanup(tmp, "modified_evidence")
 
 
 def test_missing_evidence():
-    target = REPO_ROOT / "evidence-h6c" / "H6C-cross-runtime-summary.json"
+    tmp = make_temp_repo()
+    target = tmp / "evidence-h6c" / "H6C-cross-runtime-summary.json"
     if not target.exists():
-        return make_record("missing_evidence", "no H6C-cross-runtime-summary.json present",
+        return make_record("missing_evidence", "no H6C-cross-runtime-summary.json in temp copy",
                           0, 0, "skipped", "skipped", True, "skipped: file absent")
-    bak = backup(target)
     try:
         target.unlink()
-        rc, out = run_preflight()
+        rc, out = run_preflight(tmp)
         passed = rc == 1 and ("MISSING" in out or "Missing" in out) and "H6C-cross-runtime-summary" in out and "OVERALL: FAIL" in out
         return make_record(
             "missing_evidence",
-            "Delete evidence-h6c/H6C-cross-runtime-summary.json",
+            "Delete evidence-h6c/H6C-cross-runtime-summary.json in temp copy",
             1, rc,
             "MISSING/Missing for H6C-cross-runtime-summary.json and OVERALL: FAIL",
             ("MISSING/Missing present" if ("MISSING" in out or "Missing" in out) else "no MISSING/Missing")
@@ -165,20 +189,19 @@ def test_missing_evidence():
             passed,
         )
     finally:
-        restore("evidence-h6c/H6C-cross-runtime-summary.json", bak)
+        cleanup(tmp, "missing_evidence")
 
 
 def test_unexpected_evidence():
-    target = REPO_ROOT / "evidence-h6c" / "unexpected_test_file.json"
-    bak_dir = BACKUP_DIR / "evidence-h6c"
-    bak_dir.mkdir(parents=True, exist_ok=True)
+    tmp = make_temp_repo()
+    target = tmp / "evidence-h6c" / "unexpected_test_file.json"
     try:
         target.write_text("{}\n")
-        rc, out = run_preflight()
+        rc, out = run_preflight(tmp)
         passed = rc == 1 and ("UNEXPECTED" in out or "Unexpected" in out) and "unexpected_test_file" in out and "OVERALL: FAIL" in out
         return make_record(
             "unexpected_evidence",
-            "Create evidence-h6c/unexpected_test_file.json (not in MANIFEST)",
+            "Create evidence-h6c/unexpected_test_file.json (not in MANIFEST) in temp copy",
             1, rc,
             "UNEXPECTED/Unexpected for unexpected_test_file.json and OVERALL: FAIL",
             ("UNEXPECTED/Unexpected present" if ("UNEXPECTED" in out or "Unexpected" in out) else "no UNEXPECTED/Unexpected")
@@ -186,12 +209,11 @@ def test_unexpected_evidence():
             passed,
         )
     finally:
-        if target.exists():
-            target.unlink()
+        cleanup(tmp, "unexpected_evidence")
 
 
 def test_invalid_argument():
-    rc, out = run_preflight("--nonexistent-flag")
+    rc, out = run_preflight(REPO_ROOT, "--nonexistent-flag")
     passed = rc == 2
     return make_record(
         "invalid_argument",
@@ -205,7 +227,6 @@ def test_invalid_argument():
 
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    BACKUP_DIR.mkdir(parents=True, exist_ok=True)
 
     tests = [
         test_valid_baseline,
@@ -237,9 +258,6 @@ def main():
     (OUT_DIR / "test_preflight_summary.json").write_text(json.dumps(summary, indent=2))
     print(f"\nSummary: {summary['passed']}/{summary['total']} passed")
     print(f"Outputs written to {OUT_DIR}")
-
-    if BACKUP_DIR.exists():
-        shutil.rmtree(BACKUP_DIR)
 
     return 0 if summary["passed"] == summary["total"] else 1
 

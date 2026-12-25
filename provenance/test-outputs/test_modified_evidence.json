@@ -1,6 +1,6 @@
 {
   "test": "modified_evidence",
-  "input_condition": "Append '# tampered' to evidence-h6c/windows_telemetry.csv",
+  "input_condition": "Append '# tampered' to evidence-h6c/windows_telemetry.csv in temp copy",
   "expected_exit_code": 1,
   "actual_exit_code": 1,
   "expected_output_condition": "MISMATCH for windows_telemetry.csv and OVERALL: FAIL",

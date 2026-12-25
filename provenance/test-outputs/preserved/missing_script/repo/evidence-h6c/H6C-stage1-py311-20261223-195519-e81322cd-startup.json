@@ -1,0 +1,166 @@
+{
+  "schema": "wsl-h6c-startup-1.0",
+  "run_id": "H6C-stage1-py311-20261223-195519-e81322cd",
+  "runtime": "stage1-py311",
+  "producer": {
+    "producer_path": "/mnt/c/Users/krist/.gemini/antigravity-cli/brain/83ae86af-fa22-40b4-8329-447a428d9e96/scratch/h6c_repeat_probe.py",
+    "producer_sha256": "a589540c5363fe94237fd593ade5cc9141cd58bf16115d0df27edd901080239e",
+    "producer_version": "h6c-repeat-probe-1.0.0"
+  },
+  "baseline_h6b_artifact": {
+    "path": "/home/krist/projects/hardware-smoke/evidence/H6B-stage1-py311-20261223-193731-6e3988d8.json",
+    "sha256": "a9bbce1e5e94835b6a78aed1ebbe50b38364c38ec3a67be72237e4427692f07d"
+  },
+  "status": "ERROR",
+  "na_reason": null,
+  "started_ts_utc": "2026-12-23T19:55:19.038407Z",
+  "source_identity": {
+    "source_root": "/home/krist/ql-baseline",
+    "declared_source_commit": "bf2d342bb0bd651cbb630cecec7b2e856ece7216",
+    "file_sha256": {
+      "quantumlab/solvers/split_operator.py": "b56ad47525649e513637040d815596ae634a74748f9a44a3e0a74910ce074f7a",
+      "quantumlab/solvers/split_step_3d_gpu.py": "817c6bcb0b1bde96219377fd36355ceedd5cb635d2f8579aeaf4ff7db4ad2640",
+      "quantumlab/solvers/split_step_3d.py": "189b242eee9485c58b1ea7297a5ba974c5136225b312f92ede91b35797ed378a",
+      "quantumlab/solvers/backends.py": "57f2691ec9efe25a5bff7097561ec6dc01b85875b6a0fe432efcbd0151ac2cc9",
+      "quantumlab/core/grid.py": "7dbad782d2c1d3116c9c7364b74745d82757caaa242ef681f79a4491c2edad40",
+      "quantumlab/core/wavefunction.py": "10893d2f0531c95c41e9d9595d1ee04b78ee704cc61875c109ed089be01f0898",
+      "quantumlab/core/spectral.py": "85e62ac5f733aaaf8b6b65b3dc4649c29db8de98585e7600b99c8f4e5311070c",
+      "quantumlab/potentials/barriers.py": "913ad6b4043529f8e13d24213901d7edb77fa0b6e8cc4c33e665abbb88f21d75",
+      "quantumlab/observables/expectation.py": "8c80ac821a98569c0f969e6fee127d6277fd05d750f54a70698f2162b08cff3c"
+    },
+    "mismatches_vs_h6b": {}
+  },
+  "imports": {
+    "numpy": {
+      "status": "OK",
+      "file": "/home/krist/ql-baseline/.venv/lib/python3.11/site-packages/numpy/__init__.py"
+    },
+    "cupy": {
+      "status": "OK",
+      "version": "14.2.0",
+      "driver_cuda_compatibility": "13.2",
+      "cuda_runtime_version": "12.9",
+      "gpu_identity": "NVIDIA RTX A1000 6GB Laptop GPU",
+      "compute_capability": "8.6"
+    },
+    "quantumlab.core.grid": {
+      "status": "OK",
+      "file": "/home/krist/ql-baseline/quantumlab/core/grid.py"
+    },
+    "quantumlab.core.wavefunction": {
+      "status": "OK",
+      "file": "/home/krist/ql-baseline/quantumlab/core/wavefunction.py"
+    },
+    "quantumlab.potentials.barriers": {
+      "status": "OK",
+      "file": "/home/krist/ql-baseline/quantumlab/potentials/barriers.py"
+    },
+    "quantumlab.observables.expectation": {
+      "status": "OK",
+      "file": "/home/krist/ql-baseline/quantumlab/observables/expectation.py"
+    },
+    "quantumlab.solvers.split_operator": {
+      "status": "OK",
+      "file": "/home/krist/ql-baseline/quantumlab/solvers/split_operator.py"
+    },
+    "quantumlab.solvers.split_step_3d_gpu": {
+      "status": "OK",
+      "file": "/home/krist/ql-baseline/quantumlab/solvers/split_step_3d_gpu.py"
+    }
+  },
+  "environment": {
+    "python_executable": "/home/krist/ql-baseline/.venv/bin/python",
+    "python_version": "3.11.15",
+    "in_venv": true,
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2",
+      "pyyaml": "6.0.5",
+      "pytest": "9.2.0",
+      "cupy": null,
+      "cupy-cuda12x": "14.2.0",
+      "cupy-cuda13x": null,
+      "cuda-toolkit": "12.9.2.0",
+      "quantumlab": "1.3.0"
+    }
+  },
+  "config": {
+    "grid": {
+      "type": "Grid3D",
+      "N": 32,
+      "bounds": [
+        -10.0,
+        10.0
+      ]
+    },
+    "potential": {
+      "type": "Gaussian3DBarrier",
+      "V0": 4.0,
+      "width": 2.0
+    },
+    "initial_condition": {
+      "type": "WaveFunction3D.gaussian",
+      "x0": -3.0,
+      "y0": 0.0,
+      "z0": 0.0,
+      "k0_x": 1.5,
+      "k0_y": 0.0,
+      "k0_z": 0.0,
+      "sigma_x": 1.0,
+      "sigma_y": 1.0,
+      "sigma_z": 1.0
+    },
+    "dt": 0.02,
+    "steps": 20
+  },
+  "config_sha256": "d637390d4247e5f8136d229bd8c2a14bd757e978ec7295a89ddacb88e0969ebb",
+  "tolerances": {
+    "norm_abs": 1e-10,
+    "position_abs": 1e-10,
+    "energy_abs": 1e-10,
+    "psi_rtol": 1e-05,
+    "psi_atol": 1e-10,
+    "energy_rel_drift": 0.001
+  },
+  "iterations_planned": 10,
+  "cupy_avail_flag": true,
+  "initial_observables": {
+    "norm": 1.0,
+    "position": [
+      -2.999999999999546
+    ],
+    "energy": 1.985826700969037
+  },
+  "memory_start": {
+    "free_bytes": 5403312128,
+    "total_bytes": 6441926656,
+    "used_mib": 990.5,
+    "allocated_mib": null,
+    "reserved_mib": null,
+    "allocator_fields_na_reason": "allocated_memory_unavailable:AttributeError;reserved_memory_unavailable:AttributeError"
+  },
+  "nvidia_smi_start": {
+    "status": "OK",
+    "na_reason": null,
+    "gpu": {
+      "name": "NVIDIA RTX A1000 6GB Laptop GPU",
+      "nvidia_driver_version": "597.06",
+      "memory_used_mib": 1353.0,
+      "memory_total_mib": 6144.0,
+      "memory_free_mib": 4649.0,
+      "pstate": "P0",
+      "utilization_gpu_pct": 96.0,
+      "temperature_c": 82.0,
+      "power_draw_w": "54.15"
+    },
+    "compute_apps": [
+      {
+        "pid": 434,
+        "process_name": "[Not Found]",
+        "used_gpu_memory_mib": null,
+        "used_gpu_memory_na_reason": "[N/A]"
+      }
+    ]
+  }
+}

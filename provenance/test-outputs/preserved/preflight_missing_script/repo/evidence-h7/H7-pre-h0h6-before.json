@@ -1,0 +1,157 @@
+{
+  "schema": "wsl-h7-pre-h0h6-snapshot-1.0",
+  "purpose": "prove H0-H6 artifacts are not modified by H7",
+  "artifact_count": 30,
+  "artifacts": [
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence/H6B-stage1-py311-20261223-193731-6e3988d8.json",
+      "sha256": "a9bbce1e5e94835b6a78aed1ebbe50b38364c38ec3a67be72237e4427692f07d",
+      "size_bytes": 8282
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence/H6B-stage1-py311-20261223-193731-6e3988d8.manifest.json",
+      "sha256": "0f3858de6a3c90602628441fa8e8d88bb57f20fc520a5f403f741434bff2b2a6",
+      "size_bytes": 552
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence/H6B-stage2-py314-20261223-193913-dd9b435c.json",
+      "sha256": "dcf5bd9795cd0c3957411d882b85c5e8a3ba2b05194f1a0f89aaa0e3560dfdff",
+      "size_bytes": 8497
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence/H6B-stage2-py314-20261223-193913-dd9b435c.manifest.json",
+      "sha256": "215bdac7f1da9aff96d7c9cd7450acb757e6485fe17e20aa5601f9f34f72b466",
+      "size_bytes": 552
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-cross-runtime-summary.json",
+      "sha256": "dc35f381755bfd66fa88e02471d7d3f03d996bf1e13e9ae5ceb2402dbcee7e16",
+      "size_bytes": 4299
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-01.json",
+      "sha256": "884692c9665c9e22072298cf8ad0b327e2075ce11a5d6dd3df96cb2a1604cfe5",
+      "size_bytes": 7051
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-02.json",
+      "sha256": "31f7d354839ee9fe5a2b452b2d21eb3f0192efa864a884a8d45ab5efa6dbf2c8",
+      "size_bytes": 6879
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-03.json",
+      "sha256": "c15e7f000dabad37b427f8cded490ef6d862dbc8b03b3e71ad87ca607107dd05",
+      "size_bytes": 6710
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-04.json",
+      "sha256": "f0708c801d5e3820e99a2e299d886660f1e76553815d0531e9c90bfbbc85afe3",
+      "size_bytes": 6709
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-05.json",
+      "sha256": "8bc29b0e7a93fb73a5246c7353c1cdd69e3eda5b2be5ec998e741c4717bcc86f",
+      "size_bytes": 6710
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-06.json",
+      "sha256": "fe5ff68e5559fd5b7b4ef8791ab6c7273b0340f83861bc77f623027def5ec814",
+      "size_bytes": 6709
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-07.json",
+      "sha256": "75a730594eddaf52a6a4ab3f8cec8dbd2f86cbbcbd4c9dad4fed85a36f603e39",
+      "size_bytes": 6710
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-08.json",
+      "sha256": "425cb3925965ae1a6ed33c4fe724ff377c88a6e620365eecf069c8714b11663b",
+      "size_bytes": 6710
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-09.json",
+      "sha256": "1d93fdcc2f419a6b0d186fab9787834ada8e38f2da27df11ac45ba27239ab1f6",
+      "size_bytes": 6710
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-iter-10.json",
+      "sha256": "5331417233655b15237d7468ede5a1308665d8180bd8e2b92e9a4d72da9c57b5",
+      "size_bytes": 6710
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-startup.json",
+      "sha256": "21efd31442f430e0b598a13fc88a05519fdf38ad3e575e45d860cbab0db95b9c",
+      "size_bytes": 5460
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage1-py311-20261223-195519-e81322cd-summary.json",
+      "sha256": "a6e6f862f9fc9f84bad404ac8aba0e5edc0bb03a84d401eef4c1c6c37d02efa1",
+      "size_bytes": 4942
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-01.json",
+      "sha256": "a6e64099437b5310d936d1f46fb6c81cd16de935478746ed27731c9ddc8e10e1",
+      "size_bytes": 6208
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-02.json",
+      "sha256": "6e2707b52e14408264f6c7afce4f13a276ae8b6beb326430054ee9afdf12c5f0",
+      "size_bytes": 6208
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-03.json",
+      "sha256": "dd047e30cda61119c6ef7be1433952db533bd420adaa71cc81c4314478da1c84",
+      "size_bytes": 6207
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-04.json",
+      "sha256": "def88542ce1b141856e59e69f7a90e38aeb607d9b7ea315c34158f66aa2e8908",
+      "size_bytes": 6207
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-05.json",
+      "sha256": "1508405feafa2a69dd96aa1bddb2c1a2c0bab45fe0a843d057adee52ac67a549",
+      "size_bytes": 6205
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-06.json",
+      "sha256": "f80741570692a71109e7da59ff8e1e4ef1721046a36725beec3d1bcfddeeb598",
+      "size_bytes": 6208
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-07.json",
+      "sha256": "be0cf215b1b2d49a3155d02fbc9c3c18a87c7b01d75c747e04cd96fa03948115",
+      "size_bytes": 6208
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-08.json",
+      "sha256": "1fc067e8f45a59cae8da6087c724347658d0ab0436ba36cc60835b4fa0a12c9e",
+      "size_bytes": 6208
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-09.json",
+      "sha256": "432a250705c6988c1f47d33f984b99486ce3b53d06cb3c8d48d0f95d0784bbc2",
+      "size_bytes": 6207
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-iter-10.json",
+      "sha256": "daa34289616bf4e36be4fb7d317834269496e10c44564cbb378cdd2164df56ab",
+      "size_bytes": 6209
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-startup.json",
+      "sha256": "b59027f4c4cfab38c8695ffb5e6726bc493fed335c0b97158bfaf3f01c5cfab6",
+      "size_bytes": 5484
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/H6C-stage2-py314-20261223-195528-061d4314-summary.json",
+      "sha256": "848cd926480e2f6d65bf01af12edb877f23f4c5b5c9b82902ebdf9a059ac27d0",
+      "size_bytes": 4629
+    },
+    {
+      "path": "/home/krist/projects/hardware-smoke/evidence-h6c/windows_telemetry.csv",
+      "sha256": "17ac41cf025bea8aa3a494db4509c898b6a846231b10087946fe6699ff133bd5",
+      "size_bytes": 2307
+    }
+  ]
+}

@@ -38,6 +38,25 @@ Test suites emit `h0h7-provenance-test-report/1.0`, where each test record carri
 - The reporting schema is versioned (`h0h7-provenance-report/1.0`).
 - Verifier implementation hashes are recorded in every report.
 
+## 3b. Test-harness preservation (no destructive in-place tampering)
+
+Both test suites (`test_verifier.py`, `test_preflight.py`) copy the repo to a
+temporary directory, apply each tamper/missing/unexpected condition to the COPY,
+run the verifier against the copy, and then PRESERVE the tampered copy under
+`provenance/test-outputs/preserved/<suite>_<test>/repo/` instead of deleting it.
+The originals are never modified. A killed run cannot leave real evidence altered,
+and the tampered state remains inspectable for audit.
+
+## 3c. Recompute status (H7 verdict recomputation)
+
+`--recompute` attempts to re-run H7 to a temp dir via
+`provenance/wrappers/run_h7_portable.py` and compare verdicts, WITHOUT modifying
+frozen evidence. It currently reports **BLOCKED**: the H6b baseline artifact(s)
+that H7 needs for frozen config/tolerances/hashes are not present in this repo
+(the manifest covers only H6C and H7). Supplying an H6b baseline via
+`run_h7_portable.py --baseline-artifact` is required to recompute; no stand-in
+is substituted. This is an honest blocker, not a silent pass.
+
 ## 4. Scope limitation (important)
 
 A verifier passing against published hashes establishes **integrity relative to

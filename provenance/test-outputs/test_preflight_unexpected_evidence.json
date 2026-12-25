@@ -1,6 +1,6 @@
 {
   "test": "unexpected_evidence",
-  "input_condition": "Create evidence-h6c/unexpected_test_file.json (not in MANIFEST)",
+  "input_condition": "Create evidence-h6c/unexpected_test_file.json (not in MANIFEST) in temp copy",
   "expected_exit_code": 1,
   "actual_exit_code": 1,
   "expected_output_condition": "UNEXPECTED/Unexpected for unexpected_test_file.json and OVERALL: FAIL",
