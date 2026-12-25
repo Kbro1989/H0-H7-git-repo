@@ -1,0 +1,49 @@
+{
+  "acceptance_series": "H0-H7",
+  "source_commit": "bf2d342bb0bd651cbb630cecec7b2e856ece7216",
+  "frozen_at": "2026-12-24",
+  "stages": {
+    "H6C": {
+      "python_3_11": {
+        "expected_iterations": 10,
+        "solver_paths": ["split_operator_cpu", "split_operator_gpu", "split_step_3d_gpu"],
+        "tolerances": {
+          "psi_rtol": 1e-5,
+          "psi_atol": 1e-10,
+          "norm_abs": 1e-10,
+          "position_abs": 1e-10,
+          "energy_abs": 1e-10
+        }
+      },
+      "python_3_14": {
+        "expected_iterations": 10,
+        "solver_paths": ["split_operator_cpu", "split_operator_gpu", "split_step_3d_gpu"],
+        "tolerances": {
+          "psi_rtol": 1e-5,
+          "psi_atol": 1e-10,
+          "norm_abs": 1e-10,
+          "position_abs": 1e-10,
+          "energy_abs": 1e-10
+        }
+      }
+    },
+    "H7": {
+      "python_3_11": {
+        "expected_repetitions": 3,
+        "classification_thresholds": {
+          "growth_flag_mib": 16.0,
+          "retain_band_mib": 1.0
+        },
+        "memory_stable_within_1mib": true
+      },
+      "python_3_14": {
+        "expected_repetitions": 3,
+        "classification_thresholds": {
+          "growth_flag_mib": 16.0,
+          "retain_band_mib": 1.0
+        },
+        "memory_stable_within_1mib": true
+      }
+    }
+  }
+}
